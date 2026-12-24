@@ -671,29 +671,30 @@ button { font: inherit; color: inherit; }
 
 /* Corail du premier stage, qui se fond vers le rose */
 .rubrique--fond {
-  padding: 2rem 2rem 2.25rem;
+  padding: 2.5rem 2.75rem 2.75rem;
   background: linear-gradient(115deg, var(--corail), #ff98a2 48%, #ffc9cf);
   font-weight: 560;
 }
 
-.rubrique--fond h2 { font-weight: 600; }
-.rubrique--fond h3 { font-weight: 700; }
+.rubrique--fond h2 { margin-bottom: 2.25rem; font-weight: 600; }
+.rubrique--fond h3 { font-size: 1.2rem; font-weight: 700; }
 
 .formations {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 2.25rem var(--gouttiere);
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 2.75rem 2rem;
 }
 
 .formation__date {
-  margin-bottom: .35rem;
-  font-size: 1.7rem;
+  margin-bottom: .75rem;
+  font-size: 1.45rem;
   font-style: italic;
   font-weight: 600;
   line-height: 1.1;
 }
 
-.formations p:last-child { margin-top: .2rem; }
+.formations p:last-child { margin-top: .4rem; }
 
 .rubrique--double {
   display: grid;
@@ -803,8 +804,9 @@ button { font: inherit; color: inherit; }
   .stages, .formations, .rubrique--double { grid-template-columns: minmax(0, 1fr); }
   .stage { min-height: 0; }
   .stage--large { grid-column: auto; }
-  .formations { gap: 1.5rem; }
-  .rubrique--fond { padding: 1.5rem 1.35rem 1.75rem; }
+  .formations { gap: 2rem; }
+  .rubrique--fond { padding: 1.75rem 1.35rem 2rem; }
+  .rubrique--fond h2 { margin-bottom: 1.75rem; }
   .projet.actif .projet__cadre { box-shadow: 0 2rem 4rem -1.5rem var(--teinte); }
 
   .projet__texte {
