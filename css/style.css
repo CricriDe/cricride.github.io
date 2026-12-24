@@ -703,14 +703,14 @@ button { font: inherit; color: inherit; }
 .aides {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: .75rem 3rem;
+  align-items: center;
+  gap: 1rem 2.5rem;
   padding: 1.6rem 1.75rem 1.75rem;
   background: var(--jaune);
 }
 
 .parcours .aides h2 { margin: 0; font-size: 1.8rem; }
-.aides ul { display: flex; flex-wrap: wrap; gap: .3rem 1.75rem; font-weight: 600; }
+.aides li { background: transparent; font-weight: 600; }
 
 
 /* Pied de page */
