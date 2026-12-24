@@ -115,7 +115,55 @@ button { font: inherit; color: inherit; }
 .menu a[aria-current]::after { transform: scaleX(1); }
 
 
-/* Accueil */
+/* Accueil : introduction */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--gouttiere);
+  padding: 3.5rem var(--bord) 5rem;
+}
+
+.intro h1 {
+  margin-left: -.03em;
+  font-size: clamp(2.8rem, 5.6vw, 5rem);
+  font-weight: 500;
+  line-height: .95;
+  letter-spacing: -.035em;
+}
+
+.intro__metier { margin: 1rem 0 1.4rem; font-size: 1.35rem; font-weight: 550; }
+.intro__texte > p:not(.intro__metier) { max-width: 44ch; }
+
+.intro__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  max-width: 27rem;
+  margin-top: 2rem;
+}
+
+.intro__visuel { position: relative; height: clamp(20rem, 58svh, 31rem); }
+
+.intro__visuel canvas {
+  position: absolute;
+  inset: 0 0 3rem 18%;
+  width: 82%;
+  height: calc(100% - 3rem);
+}
+
+.intro__visuel img {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 52%;
+  height: auto;
+  box-shadow: 0 1.8rem 3rem -1.6rem rgb(80 20 46 / .6);
+}
+
+
+/* Bandeau de titre des pages Projets et Identité visuelle */
 
 .accueil {
   position: relative;
@@ -346,56 +394,50 @@ button { font: inherit; color: inherit; }
 .bio strong { font-weight: 750; margin-right: .3em; color: var(--jaune); }
 
 
-/* Séparation : des bandes nettes qui s'affinent, et s'épaississent au défilement */
+/* Aperçu des projets */
 
-.bandes {
-  --avance: 0;
-  --pas: clamp(.35rem, .55vw, .55rem);
-  overflow: hidden;
-  padding-bottom: calc(var(--pas) * 3);
+.projets, .savoir { padding: 0 var(--bord) 5.5rem; }
+
+.projets h2, .savoir h2 {
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.03em;
 }
 
-.bandes span {
-  display: block;
-  height: calc(var(--pas) * var(--h));
-  margin-top: calc(var(--pas) * var(--e));
-  background: var(--bordeaux);
-  transform: scaleY(calc(.25 + .75 * var(--avance)));
-  transform-origin: 50% 0;
+.projets__tete {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
 }
 
-.bandes span:nth-child(1) { --h: 3.6; --e: .7; }
-.bandes span:nth-child(2) { --h: 2.7; --e: 1; }
-.bandes span:nth-child(3) { --h: 2; --e: 1.3; background: var(--corail); }
-.bandes span:nth-child(4) { --h: 1.4; --e: 1.6; }
-.bandes span:nth-child(5) { --h: .9; --e: 1.9; background: var(--jaune); }
-.bandes span:nth-child(6) { --h: .5; --e: 2.2; background: var(--corail); }
-.bandes span:nth-child(7) { --h: .2; --e: 2.5; }
+.projets__tete a {
+  color: inherit;
+  font-weight: 550;
+  text-underline-offset: .35em;
+  text-decoration-color: var(--corail);
+  text-decoration-thickness: 2px;
+}
 
-.bandes--claires span { background: var(--corail); }
-.bandes--claires span:nth-child(1) { --e: 0; }
-.bandes--claires span:nth-child(3) { background: var(--jaune); }
-.bandes--claires span:nth-child(5) { background: var(--bordeaux); }
+.projets__tete a:hover { text-decoration-color: var(--jaune); }
 
-
-/* Projets */
-
-.projets {
+.projets__grille {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  max-width: 76rem;
-  margin: 0 auto;
-  padding-right: var(--marge);
+  align-items: start;
+  gap: 1.75rem;
 }
 
 .scene {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  top: calc(var(--barre) + 1.75rem);
   display: grid;
   align-items: center;
-  padding: var(--marge) calc(var(--gouttiere) / 2) var(--marge) var(--marge);
+  height: 27rem;
+  padding: 1.75rem;
+  overflow: hidden;
 }
 
 .scene > * { grid-area: 1 / 1; }
@@ -403,12 +445,9 @@ button { font: inherit; color: inherit; }
 .scene__lumiere {
   grid-area: auto;
   position: absolute;
-  inset: 0 0 0 calc((100vw - min(100vw, 76rem)) / -2);
-  width: calc(100% + (100vw - min(100vw, 76rem)) / 2);
+  inset: 0;
+  width: 100%;
   height: 100%;
-  -webkit-mask: linear-gradient(90deg, #000 62%, transparent), linear-gradient(transparent, #000 16% 84%, transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, #000 62%, transparent) intersect, linear-gradient(transparent, #000 16% 84%, transparent);
 }
 
 .scene__accueil {
@@ -416,17 +455,13 @@ button { font: inherit; color: inherit; }
   transition: opacity .5s, transform .9s var(--sortie), filter .5s;
 }
 
-.scene__accueil :is(h1, h2) {
-  margin-left: -.04em;
-  font-size: clamp(3rem, 5.6vw, 5rem);
+.scene__accueil {
+  align-self: end;
+  max-width: 14ch;
+  font-size: 1.7rem;
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: -.04em;
+  line-height: 1.12;
 }
-
-.scene__accueil p { margin-top: .75rem; }
-.scene__accueil p + p { margin-top: 0; }
-.scene__accueil .tactile { display: none; }
 
 /* Reflet inversé de l'image survolée */
 .scene__reflet {
@@ -470,18 +505,7 @@ button { font: inherit; color: inherit; }
 .scene.ouverte .scene__reflet { opacity: .85; transform: scaleX(-1); }
 .scene.ouverte .scene__texte { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
 
-.liste {
-  display: grid;
-  gap: 3.5rem;
-  padding: 6rem 0 7rem calc(var(--gouttiere) / 2);
-}
-
-/* Formats variés pour rythmer la page */
-.projet--paysage .projet__cadre { aspect-ratio: 4 / 3; }
-.projet--portrait { width: 74%; justify-self: end; }
-.projet--portrait .projet__cadre { aspect-ratio: 4 / 5; }
-
-.liste__suite { width: min(100%, 16rem); justify-self: end; }
+.liste { display: grid; gap: 2rem; }
 
 .projet__ouvrir {
   display: block;
@@ -495,7 +519,7 @@ button { font: inherit; color: inherit; }
 
 .projet__cadre {
   display: block;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 2;
   box-shadow: 0 2rem 3.5rem -2.2rem rgb(80 20 46 / .5);
   transition: box-shadow .6s var(--sortie);
 }
@@ -599,30 +623,16 @@ button { font: inherit; color: inherit; }
 .tuile.actif .tuile__texte { clip-path: inset(0); visibility: visible; transition-delay: 0s; }
 
 
-/* À propos */
+/* Savoir-faire */
 
-.apropos {
-  --x: -100%;
-  --y: 0;
+.savoir__grille {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
-  align-items: end;
-  gap: 2.5rem var(--gouttiere);
-  padding: 4.5rem var(--bord) 2rem;
-  background:
-    radial-gradient(ellipse 48rem 34rem at var(--x) var(--y), rgb(255 105 120 / .34), transparent),
-    var(--bordeaux);
-  color: var(--rose);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem var(--gouttiere);
+  margin-top: 1.5rem;
 }
 
-.apropos p {
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
-  line-height: 1.16;
-  letter-spacing: -.02em;
-  text-wrap: balance;
-}
-
-.apropos :focus-visible { outline-color: var(--jaune); }
+.savoir h3 { margin-bottom: .4rem; font-size: 1.4rem; font-weight: 600; line-height: 1.2; }
 
 
 /* Parcours : les titres défilent devant la lumière */
@@ -745,22 +755,15 @@ button { font: inherit; color: inherit; }
   .barre__nom span, .menu span { display: none; }
   .barre a { font-size: 1.05rem; }
   .menu { gap: .95rem; }
-  .profil, .projets, .apropos { grid-template-columns: minmax(0, 1fr); }
+  .profil, .intro, .projets__grille, .savoir__grille { grid-template-columns: minmax(0, 1fr); }
   .nom { font-size: 14vw; }
   .actions { grid-template-columns: minmax(0, 1fr); }
   .infos div { grid-template-columns: 5.25rem 1fr; }
 
-  .projets { padding: 0; }
-  .scene { position: relative; height: 38svh; padding: var(--marge); }
-  .scene__lumiere { -webkit-mask: linear-gradient(transparent, #000 20% 75%, transparent); mask: linear-gradient(transparent, #000 20% 75%, transparent); }
-  .scene__accueil :is(h1, h2) { font-size: 14vw; }
-  .scene__accueil .souris { display: none; }
-  .scene__accueil .tactile { display: block; }
-  .scene.ouverte .scene__accueil { opacity: 1; transform: none; filter: none; }
-  .scene__reflet, .scene__texte { display: none; }
-  .liste { padding: 0 var(--marge) 5rem; }
-  .projet--portrait { width: auto; }
+  .scene { display: none; }
 
+  .intro { padding-top: 2rem; }
+  .intro__visuel { height: 20rem; }
   .accueil__nom { font-size: 14vw; }
   .accueil--titre { height: 28svh; min-height: 11rem; }
   .mosaique__rang { flex-direction: column; gap: 2rem; }
@@ -803,7 +806,7 @@ button { font: inherit; color: inherit; }
   @page { size: A4; margin: 11mm 15mm; }
 
   body { background: #fff; font-size: 10pt; line-height: 1.35; }
-  .barre, .bandes, .pied, .photo, .actions, .parcours__fond { display: none; }
+  .barre, .pied, .photo, .actions, .parcours__fond { display: none; }
 
   .profil { display: block; padding: 0; background: none; color: var(--bordeaux); }
   .metier { margin: 0 0 2mm; font-size: 13pt; }

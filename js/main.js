@@ -10,7 +10,7 @@
 
   /* Lumière : un éclat suit le curseur sur les miroirs */
 
-  const surfaces = document.querySelectorAll('main .miroir, main > .profil, .apropos, .pied');
+  const surfaces = document.querySelectorAll('main .miroir, main > .profil, .pied');
   const curseur = { x: 0, y: 0 };
   let enAttente = false;
 
@@ -42,22 +42,6 @@
   window.addEventListener('scroll', () => {
     if (curseur.x || curseur.y) demanderEclairage();
   }, { passive: true });
-
-
-  /* Séparation : les bandes s'épaississent quand elles remontent dans l'écran */
-
-  const bandes = document.querySelector('.bandes');
-
-  function ouvrirBandes() {
-    const avance = mouvementReduit.matches ? 1 : (innerHeight - bandes.getBoundingClientRect().top) / (innerHeight * .75);
-    bandes.style.setProperty('--avance', Math.min(1, Math.max(0, avance)).toFixed(3));
-  }
-
-  if (bandes) {
-    window.addEventListener('scroll', () => requestAnimationFrame(ouvrirBandes), { passive: true });
-    window.addEventListener('resize', ouvrirBandes);
-    ouvrirBandes();
-  }
 
 
   /* Boutons : onde lumineuse au clic */

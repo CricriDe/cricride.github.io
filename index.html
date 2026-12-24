@@ -25,34 +25,46 @@
 
   <main>
 
-    <!-- Accueil -->
-    <section class="accueil">
-      <canvas class="accueil__lumiere liquide" aria-hidden="true"></canvas>
-      <p class="accueil__metier">Graphiste / Communication visuelle</p>
-      <h1 class="accueil__nom"><span>DEPREZ</span> <span>Christopher</span></h1>
+    <!-- Introduction -->
+    <section class="intro">
+      <div class="intro__texte">
+        <h1>DEPREZ Christopher</h1>
+        <p class="intro__metier">Graphiste / Communication visuelle</p>
+        <p>Basé à Tournai, je crée des visuels et je les suis jusqu’à l’impression, de la recherche d’idées à la préparation des fichiers.</p>
+        <div class="intro__actions">
+          <a class="bouton bouton--clair" href="projets.html">
+            <canvas class="bouton__lumiere" width="240" height="80" aria-hidden="true"></canvas>
+            <span class="bouton__mot" data-mot="Voir les projets">Voir les projets</span>
+          </a>
+          <a class="bouton bouton--clair" href="cv.html">
+            <canvas class="bouton__lumiere" width="240" height="80" aria-hidden="true"></canvas>
+            <span class="bouton__mot" data-mot="Voir le CV">Voir le CV</span>
+          </a>
+        </div>
+      </div>
+      <div class="intro__visuel" aria-hidden="true">
+        <canvas class="liquide"></canvas>
+        <img src="images/projet-1.svg" alt="" width="1200" height="1200">
+      </div>
     </section>
 
-    <!-- Séparation : bandes qui s'ouvrent au défilement -->
-    <div class="bandes bandes--claires" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-
-    <!-- Projets -->
+    <!-- Aperçu des projets -->
     <section class="projets">
-      <div class="scene">
-        <canvas class="scene__lumiere liquide" aria-hidden="true"></canvas>
-        <div class="scene__accueil">
-          <h2>Aperçu</h2>
-          <p>Deux projets, pour commencer.</p>
-          <p class="souris">Survolez une image pour l’ouvrir.</p>
-          <p class="tactile">Touchez une image pour l’ouvrir.</p>
-        </div>
-        <div class="scene__reflet" aria-hidden="true"></div>
-        <div class="scene__texte miroir" aria-hidden="true"></div>
+      <div class="projets__tete">
+        <h2>Aperçu des projets</h2>
+        <a href="projets.html">Tous les projets</a>
       </div>
 
-      <div class="liste">
-        <article class="projet projet--paysage" data-teinte="#FF6978">
+      <div class="projets__grille">
+        <div class="scene">
+          <canvas class="scene__lumiere liquide" aria-hidden="true"></canvas>
+          <p class="scene__accueil">Survolez une image pour découvrir le projet.</p>
+          <div class="scene__reflet" aria-hidden="true"></div>
+          <div class="scene__texte miroir" aria-hidden="true"></div>
+        </div>
+
+        <div class="liste">
+        <article class="projet" data-teinte="#FF6978">
           <button class="projet__ouvrir" type="button" aria-expanded="false" aria-controls="texte-1">
             <span class="projet__cadre miroir"><img src="images/projet-1.svg" alt="" width="1200" height="1200"></span>
             <span class="projet__titre">Titre du projet 1</span>
@@ -64,7 +76,7 @@
           </div></div>
         </article>
 
-        <article class="projet projet--portrait" data-teinte="#FFBC42">
+        <article class="projet" data-teinte="#FFBC42">
           <button class="projet__ouvrir" type="button" aria-expanded="false" aria-controls="texte-2">
             <span class="projet__cadre miroir"><img src="images/projet-2.svg" alt="" width="1200" height="1200"></span>
             <span class="projet__titre">Titre du projet 2</span>
@@ -75,24 +87,26 @@
             <p>Blablabla blabla blablablabla bla blabla blablabla blabla. Bla blablabla blabla blablablabla blabla bla blablabla, blabla blablabla bla blablablabla blabla.</p>
           </div></div>
         </article>
-
-        <div class="liste__suite">
-          <a class="bouton bouton--clair" href="projets.html">
-            <canvas class="bouton__lumiere" width="240" height="80" aria-hidden="true"></canvas>
-            <span class="bouton__mot" data-mot="Tous les projets">Tous les projets</span>
-          </a>
         </div>
       </div>
     </section>
 
-    <!-- À propos -->
-    <section class="apropos">
-      <p>Basé à Tournai, je suis graphiste en communication visuelle : affiche, impression, identité.</p>
-      <div>
-          <a class="bouton" href="cv.html">
-            <canvas class="bouton__lumiere" width="240" height="80" aria-hidden="true"></canvas>
-            <span class="bouton__mot" data-mot="Voir le CV">Voir le CV</span>
-          </a>
+    <!-- Savoir-faire -->
+    <section class="savoir">
+      <h2>Ce que je fais</h2>
+      <div class="savoir__grille">
+        <div>
+          <h3>Graphisme</h3>
+          <p>Recherche d’idées et création de visuels. Deux stages en 2026, chez Ipalle et chez BarmanPrivé.</p>
+        </div>
+        <div>
+          <h3>Impression</h3>
+          <p>Préparation des fichiers, impression sur support et flocage, jusqu’à l’objet fini.</p>
+        </div>
+        <div>
+          <h3>Numérique</h3>
+          <p>Suite Adobe, notions de design 3D et connaissance des réseaux sociaux.</p>
+        </div>
       </div>
     </section>
 
