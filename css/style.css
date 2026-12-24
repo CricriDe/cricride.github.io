@@ -642,6 +642,7 @@ button { font: inherit; color: inherit; }
 }
 
 .parcours h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+.stage h3 { font-weight: 700; }
 
 .stages {
   display: grid;
@@ -654,15 +655,16 @@ button { font: inherit; color: inherit; }
   flex-direction: column;
   min-height: 13.5rem;
   padding: 1.25rem 1.35rem 1.4rem;
-  background: #fff8f9;
+  background: #ffc3ca;
+  font-weight: 560;
 }
 
 .stage__date { margin-bottom: auto; padding-bottom: 1.5rem; font-style: italic; }
 .stage p:not(.stage__date) { margin-top: .25rem; }
-.stage .stage__detail { font-size: .92em; line-height: 1.4; }
+.stage .stage__detail { line-height: 1.4; }
 
 .stage--large { grid-column: span 2; }
-.stage--large h3 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-weight: 500; letter-spacing: -.02em; }
+.stage--large h3 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-weight: 600; letter-spacing: -.02em; }
 .stage--corail { background: var(--corail); }
 .stage--jaune { background: var(--jaune); }
 .stage--bordeaux { background: var(--bordeaux); color: var(--rose); }
