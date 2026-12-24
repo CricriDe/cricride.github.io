@@ -239,42 +239,43 @@ button { font: inherit; color: inherit; }
 /* Présentation */
 
 .profil {
-  --x: 68%;
-  --y: 38%;
+  --x: 78%;
+  --y: 45%;
   display: grid;
-  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: var(--gouttiere);
-  padding: var(--marge) var(--bord) 3rem;
+  padding: 0 var(--bord);
+  overflow: hidden;
   background:
     radial-gradient(ellipse 48rem 34rem at var(--x) var(--y), rgb(255 105 120 / .34), transparent),
     var(--bordeaux);
   color: var(--rose);
 }
 
+.profil__texte { align-self: center; padding: 4rem 0; }
+
 .profil :focus-visible { outline-color: var(--jaune); }
 
-.photo {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: hidden;
-  background: linear-gradient(140deg, #fff, #ffc3ca 45%, #ffdca0);
-  box-shadow: 0 1.5rem 6rem -1rem rgb(255 105 120 / .55);
-}
+/* Le sujet, détouré, dépasse en haut de son cadre de lumière */
+.photo { position: relative; align-self: end; margin-top: 3rem; }
 
-.photo canvas { display: block; width: 100%; height: 100%; }
-.photo img { position: absolute; inset: 0; object-fit: contain; object-position: 50% 100%; }
-
-.metier {
-  margin-top: 1.4rem;
-  font-size: 1.3rem;
-  line-height: 1.2;
+.photo canvas {
+  position: absolute;
+  top: 25%;
+  left: 7%;
+  width: calc(93% + var(--bord));
+  height: 75%;
 }
+.photo img { position: relative; width: 94%; height: auto; }
+
+.metier { font-size: 1.35rem; font-weight: 550; line-height: 1.2; }
 
 .actions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
-  margin-top: 1.1rem;
+  max-width: 27rem;
+  margin-top: 1.9rem;
 }
 
 .bouton {
@@ -369,21 +370,17 @@ button { font: inherit; color: inherit; }
   filter: blur(.035em);
 }
 
-.infos { margin-top: 1.5rem; }
-
-.infos div {
-  display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 1rem;
-  padding: .22rem 0;
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem 1.75rem;
+  margin-top: 1.9rem;
 }
 
-.infos dt { font-style: italic; }
-.infos dd { overflow-wrap: anywhere; }
-.infos a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
-.infos a:hover { color: var(--jaune); }
+.contacts a { color: inherit; text-underline-offset: .3em; text-decoration-color: var(--corail); text-decoration-thickness: 2px; }
+.contacts a:hover { color: var(--jaune); }
 
-.bio { margin-top: 1.5rem; max-width: 62ch; }
+.bio { max-width: 54ch; margin-top: 1.4rem; font-weight: 500; }
 .bio strong { font-weight: 750; margin-right: .3em; color: var(--jaune); }
 
 
@@ -788,8 +785,11 @@ button { font: inherit; color: inherit; }
   .menu { gap: .95rem; }
   .profil, .intro, .projets__grille, .savoir__grille { grid-template-columns: minmax(0, 1fr); }
   .nom { font-size: 14vw; }
-  .actions { grid-template-columns: minmax(0, 1fr); }
-  .infos div { grid-template-columns: 5.25rem 1fr; }
+  .profil { gap: 0; }
+  .profil__texte { padding: 2.25rem 0 0; }
+  .photo { margin-top: 1rem; }
+  .metier { font-size: 1.2rem; }
+  .bouton { padding-inline: .5rem; }
 
   .scene { display: none; }
 
@@ -847,8 +847,8 @@ button { font: inherit; color: inherit; }
   .nom span { display: inline; }
   .nom span:last-child { padding: 0; }
   .nom span:last-child::after, .miroir::after { content: none; }
-  .infos, .bio { margin-top: 3mm; }
-  .infos a { text-decoration: none; }
+  .bio, .contacts { margin-top: 3mm; }
+  .contacts a { text-decoration: none; }
   .bio { max-width: none; }
   .bio strong { color: inherit; }
 
