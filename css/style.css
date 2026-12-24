@@ -669,6 +669,16 @@ button { font: inherit; color: inherit; }
 .stage--jaune { background: var(--jaune); }
 .stage--bordeaux { background: var(--bordeaux); color: var(--rose); }
 
+/* Corail du premier stage, qui se fond vers le rose */
+.rubrique--fond {
+  padding: 2rem 2rem 2.25rem;
+  background: linear-gradient(115deg, var(--corail), #ff98a2 48%, #ffc9cf);
+  font-weight: 560;
+}
+
+.rubrique--fond h2 { font-weight: 600; }
+.rubrique--fond h3 { font-weight: 700; }
+
 .formations {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -679,6 +689,7 @@ button { font: inherit; color: inherit; }
   margin-bottom: .35rem;
   font-size: 1.7rem;
   font-style: italic;
+  font-weight: 600;
   line-height: 1.1;
 }
 
@@ -793,6 +804,7 @@ button { font: inherit; color: inherit; }
   .stage { min-height: 0; }
   .stage--large { grid-column: auto; }
   .formations { gap: 1.5rem; }
+  .rubrique--fond { padding: 1.5rem 1.35rem 1.75rem; }
   .projet.actif .projet__cadre { box-shadow: 0 2rem 4rem -1.5rem var(--teinte); }
 
   .projet__texte {
@@ -842,6 +854,7 @@ button { font: inherit; color: inherit; }
   .rubrique { margin-bottom: 5mm; }
   .parcours h2, .parcours .aides h2 { margin-bottom: 2mm; font-size: 15pt; }
   .parcours h3 { font-size: 10.5pt; }
+  .rubrique--fond { padding: 0; background: none; }
   .stages { gap: 3mm 5mm; }
   .stage { min-height: 0; padding: 0; background: none; color: inherit; }
   .stage__date { margin: 0; padding: 0; }
