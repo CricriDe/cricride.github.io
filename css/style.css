@@ -247,91 +247,54 @@ button { font: inherit; color: inherit; }
   margin-top: 1.1rem;
 }
 
-/* Le mot est posé sur une ligne d'eau et s'y reflète, comme le nom */
 .bouton {
-  --ligne: 62%;
-  display: block;
   position: relative;
-  text-decoration: none;
   overflow: hidden;
-  height: 4.25rem;
-  padding: 0 1.25rem;
-  border: 0;
+  padding: .8rem 1.25rem .9rem;
   border-radius: 12px;
-  background: linear-gradient(rgb(253 237 240 / .1) var(--ligne), rgb(255 105 120 / .3) var(--ligne), rgb(255 105 120 / .06));
+  --bord-bouton: var(--bordeaux);
+  background-color: var(--bord-bouton);
+  box-shadow: inset 0 0 0 2px var(--bord-bouton), 0 .9rem 2.5rem -.75rem transparent;
   color: var(--rose);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -.02em;
-  line-height: 1;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.2;
   text-align: center;
+  text-decoration: none;
   white-space: nowrap;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: color .3s, transform .5s var(--sortie), box-shadow .6s;
+  transition: color .3s, transform .5s var(--sortie), box-shadow .4s, background-color .15s;
 }
 
-.bouton::before {
-  content: "";
-  position: absolute;
-  inset: var(--ligne) 0 auto;
-  z-index: 1;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--corail) 25%, var(--jaune) 60%, transparent);
-  transition: opacity .3s;
-}
+.bouton--contour { background-color: transparent; color: var(--bordeaux); }
 
-/* Lumière liquide, qui s'ouvre depuis la ligne */
+/* Sur le fond bordeaux du CV */
+.profil .bouton { --bord-bouton: var(--rose); color: var(--bordeaux); }
+.profil .bouton--contour { color: var(--rose); }
+
+/* Lumière liquide, qui remplit le bouton au survol */
 .bouton__lumiere {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  clip-path: inset(var(--ligne) 0 calc(100% - var(--ligne)));
+  clip-path: inset(50% 0);
   transition: clip-path .65s var(--sortie);
 }
 
-.bouton__mot {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  right: 0;
-  bottom: calc(100% - var(--ligne));
-  line-height: .8;
-  padding-bottom: .02em;
-  transition: transform .65s var(--sortie);
-}
-
-.bouton__mot::after {
-  content: attr(data-mot) / "";
-  position: absolute;
-  inset: .84em 0 auto;
-  color: transparent;
-  background: linear-gradient(0deg, var(--corail), rgb(255 188 66 / .6) 50%, transparent 95%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: blur(.03em);
-  transform: scaleY(-1);
-  transition: filter .5s;
-}
+.bouton__mot { position: relative; z-index: 1; }
 
 .bouton:hover,
-.bouton:focus-visible { color: var(--bordeaux); box-shadow: 0 1rem 3.5rem -.75rem rgb(255 105 120 / .8); }
-.bouton:hover::before,
-.bouton:focus-visible::before { opacity: 0; }
+.bouton:focus-visible,
+.profil .bouton:hover,
+.profil .bouton:focus-visible {
+  background-color: transparent;
+  box-shadow: inset 0 0 0 2px transparent, 0 .9rem 2.5rem -.75rem rgb(255 105 120 / .8);
+  color: var(--bordeaux);
+  transition-delay: 0s, 0s, .15s, .25s;
+}
 .bouton:hover .bouton__lumiere,
 .bouton:focus-visible .bouton__lumiere { clip-path: inset(0); }
-.bouton:hover .bouton__mot,
-.bouton:focus-visible .bouton__mot { transform: translateY(-.1em); }
-.bouton:hover .bouton__mot::after,
-.bouton:focus-visible .bouton__mot::after { background-image: linear-gradient(0deg, rgb(80 20 46 / .6), transparent 90%); }
 .bouton:active { transform: scale(.96); transition-duration: .08s; }
-
-/* Sur fond clair */
-.bouton--clair {
-  background: linear-gradient(rgb(80 20 46 / .06) var(--ligne), rgb(255 105 120 / .42) var(--ligne), rgb(255 105 120 / .12));
-  color: var(--bordeaux);
-}
 
 .bouton__onde {
   position: absolute;
@@ -595,7 +558,7 @@ button { font: inherit; color: inherit; }
 
 .tuile__ouvrir:focus-visible { outline-offset: -8px; }
 
-/* Le verre monte depuis le bas de l'image, comme dans les boutons */
+/* Le verre monte depuis le bas de l'image */
 .tuile__texte {
   position: absolute;
   inset: auto 0 0;
