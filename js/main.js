@@ -268,7 +268,7 @@
     let boucle = 0;
 
     function dimensionner() {
-      const echelle = Math.min(devicePixelRatio, 1.5) * .75;
+      const echelle = Math.min(devicePixelRatio, 1.5) * (canvas.matches('.cotes') ? .4 : .75);
       canvas.width = Math.max(1, Math.round(canvas.clientWidth * echelle));
       canvas.height = Math.max(1, Math.round(canvas.clientHeight * echelle));
       gl.viewport(0, 0, canvas.width, canvas.height);
@@ -328,6 +328,7 @@
     let image = 0;
 
     miroirLiquide(toile, etat, () => {
+      if (toile.matches('.cotes')) return;
       const periodique = image++ % 3 === 0;
       // Chaque bouton montre un morceau différent de la même lumière
       boutons.forEach((bouton, i) => {
