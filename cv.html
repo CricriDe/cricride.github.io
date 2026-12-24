@@ -13,7 +13,7 @@
 </head>
 <body id="haut">
 
-  <canvas class="cotes cotes--droite liquide" aria-hidden="true"></canvas>
+  <canvas class="cotes liquide" aria-hidden="true"></canvas>
 
   <header class="barre barre--claire">
     <a class="barre__nom" href="index.html">DEPREZ <span>Christopher</span></a>
@@ -68,64 +68,92 @@
 
     <!-- Parcours -->
     <div class="parcours">
-      <div class="parcours__fond" aria-hidden="true"><canvas class="liquide"></canvas></div>
-
       <section class="rubrique">
         <h2>Expériences</h2>
-        <ol class="etapes">
-          <li><span class="etapes__date">2026</span><div><h3>Stage en graphisme</h3><p>BarmanPrivé, 2 semaines</p></div></li>
-          <li><span class="etapes__date">2026</span><div><h3>Stage en flocage et logistique</h3><p>Protecthoms, 2 semaines</p></div></li>
-          <li><span class="etapes__date">2026</span><div><h3>Stage en graphisme</h3><p>Ipalle, 2 mois</p></div></li>
-          <li><span class="etapes__date">2025</span><div><h3>Stage en refuge félin</h3><p>Félin pour l’autre, 1 mois</p></div></li>
-          <li><span class="etapes__date">2024</span><div><h3>Stage en impression sur support</h3><p>J’imprime comme j’aime, 3 jours</p></div></li>
-          <li><span class="etapes__date">2023</span><div><h3>Stage en vente, secteur animal</h3><p>Nutricador, 2 semaines. Réassort, caisse, accueil des clients, préparation de commandes.</p></div></li>
-          <li><span class="etapes__date">2019</span><div><h3>Stage en rénovation de décors de théâtre</h3><p>2 semaines</p></div></li>
-        </ol>
+        <ul class="stages">
+          <li class="stage stage--large stage--corail miroir">
+            <p class="stage__date">2026, 2 mois</p>
+            <h3>Stage en graphisme</h3>
+            <p>Ipalle</p>
+          </li>
+          <li class="stage stage--bordeaux miroir">
+            <p class="stage__date">2026, 2 semaines</p>
+            <h3>Stage en graphisme</h3>
+            <p>BarmanPrivé</p>
+          </li>
+          <li class="stage stage--jaune miroir">
+            <p class="stage__date">2026, 2 semaines</p>
+            <h3>Stage en flocage et logistique</h3>
+            <p>Protecthoms</p>
+          </li>
+          <li class="stage miroir">
+            <p class="stage__date">2025, 1 mois</p>
+            <h3>Stage en refuge félin</h3>
+            <p>Félin pour l’autre</p>
+          </li>
+          <li class="stage miroir">
+            <p class="stage__date">2024, 3 jours</p>
+            <h3>Stage en impression sur support</h3>
+            <p>J’imprime comme j’aime</p>
+          </li>
+          <li class="stage miroir">
+            <p class="stage__date">2023, 2 semaines</p>
+            <h3>Stage en vente, secteur animal</h3>
+            <p>Nutricador</p>
+            <p class="stage__detail">Réassort, caisse, accueil des clients, préparation de commandes</p>
+          </li>
+          <li class="stage miroir">
+            <p class="stage__date">2019, 2 semaines</p>
+            <h3>Stage en rénovation</h3>
+            <p>Décors de théâtre</p>
+          </li>
+        </ul>
       </section>
 
       <section class="rubrique">
         <h2>Études et formations</h2>
-        <ol class="etapes">
-          <li><span class="etapes__date">2024-2026</span><div><h3>Détermination de projet</h3><p>Prorienta, Tournai</p></div></li>
-          <li><span class="etapes__date">2022-2023</span><div><h3>Réorientation professionnelle</h3><p>Choq, Tournai</p></div></li>
-          <li><span class="etapes__date">2021-2022</span><div><h3>Formation en anglais</h3><p>Forem, Tournai</p></div></li>
-          <li><span class="etapes__date">2021</span><div><h3>Formation en design 3D</h3><p>Technocité, Mons, 1 mois</p></div></li>
-          <li><span class="etapes__date">2021</span><div><h3>Études supérieures, professeur primaire</h3><p>HEH, Tournai, 6 mois</p></div></li>
-          <li><span class="etapes__date">2016-2020</span><div><h3>Études secondaires (CESS)</h3><p>IPES, Tournai</p></div></li>
-        </ol>
-      </section>
-
-      <section class="rubrique">
-        <h2>Compétences</h2>
-        <ul class="atouts">
-          <li>Maîtrise des logiciels (suite Adobe)</li>
-          <li>Recherche et documentation</li>
-          <li>Gestion de l’outil informatique</li>
-          <li>Connaissance des réseaux sociaux</li>
-          <li>Gestion de projets</li>
-          <li>Préparation de fichiers</li>
+        <ul class="formations">
+          <li><p class="formation__date">2024-2026</p><h3>Détermination de projet</h3><p>Prorienta, Tournai</p></li>
+          <li><p class="formation__date">2022-2023</p><h3>Réorientation professionnelle</h3><p>Choq, Tournai</p></li>
+          <li><p class="formation__date">2021-2022</p><h3>Formation en anglais</h3><p>Forem, Tournai</p></li>
+          <li><p class="formation__date">2021</p><h3>Formation en design 3D</h3><p>Technocité, Mons, 1 mois</p></li>
+          <li><p class="formation__date">2021</p><h3>Études supérieures, professeur primaire</h3><p>HEH, Tournai, 6 mois</p></li>
+          <li><p class="formation__date">2016-2020</p><h3>Études secondaires (CESS)</h3><p>IPES, Tournai</p></li>
         </ul>
       </section>
 
-      <section class="rubrique">
-        <h2>Soft skills</h2>
-        <ul class="atouts">
-          <li>Créativité</li>
-          <li>Curiosité</li>
-          <li>Capacité d’observation</li>
-          <li>Communication</li>
-          <li>À l’écoute</li>
-          <li>Acceptation de la critique</li>
-          <li>Respect des délais</li>
-          <li>Ordre</li>
-          <li>Patience</li>
-          <li>Tolérance</li>
-        </ul>
-      </section>
+      <div class="rubrique rubrique--double">
+        <section>
+          <h2>Compétences</h2>
+          <ul class="etiquettes etiquettes--pleines">
+            <li>Maîtrise des logiciels (suite Adobe)</li>
+            <li>Recherche et documentation</li>
+            <li>Gestion de l’outil informatique</li>
+            <li>Connaissance des réseaux sociaux</li>
+            <li>Gestion de projets</li>
+            <li>Préparation de fichiers</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Soft skills</h2>
+          <ul class="etiquettes">
+            <li>Créativité</li>
+            <li>Curiosité</li>
+            <li>Capacité d’observation</li>
+            <li>Communication</li>
+            <li>À l’écoute</li>
+            <li>Acceptation de la critique</li>
+            <li>Respect des délais</li>
+            <li>Ordre</li>
+            <li>Patience</li>
+            <li>Tolérance</li>
+          </ul>
+        </section>
+      </div>
 
-      <section class="rubrique">
+      <section class="aides">
         <h2>Aides à l’emploi</h2>
-        <ul class="atouts">
+        <ul>
           <li>APE (accès rapide)</li>
           <li>PFI</li>
           <li>Incitant Job Plus</li>
@@ -133,7 +161,6 @@
           <li>Tremplin 24 mois +</li>
         </ul>
       </section>
-
     </div>
 
   </main>

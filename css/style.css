@@ -67,10 +67,6 @@ body {
     mask: linear-gradient(90deg, #000, transparent var(--large), transparent calc(100% - var(--large)), #000);
   }
 
-  .cotes--droite {
-    -webkit-mask-image: linear-gradient(90deg, transparent calc(100% - var(--large)), #000);
-    mask-image: linear-gradient(90deg, transparent calc(100% - var(--large)), #000);
-  }
 }
 
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -632,65 +628,89 @@ button { font: inherit; color: inherit; }
 .savoir h3 { margin-bottom: .4rem; font-size: 1.4rem; font-weight: 600; line-height: 1.2; }
 
 
-/* Parcours : les titres défilent devant la lumière */
+/* Parcours */
 
-.parcours {
-  position: relative;
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 1.5rem var(--marge) 5rem;
+.parcours { padding: 4.5rem var(--bord) 5.5rem; }
+.rubrique { margin-bottom: 4.5rem; }
+
+.parcours h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -.03em;
 }
 
-.parcours__fond {
-  position: absolute;
-  inset: 0 58% 0 calc((100vw - min(100vw, 76rem)) / -2);
-}
+.parcours h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
 
-.parcours__fond canvas {
-  position: sticky;
-  top: 0;
-  display: block;
-  width: 100%;
-  height: 100vh;
-  height: 100svh;
-  -webkit-mask: linear-gradient(90deg, #000 55%, transparent), linear-gradient(transparent, #000 20% 80%, transparent);
-  -webkit-mask-composite: source-in;
-  mask: linear-gradient(90deg, #000 55%, transparent) intersect, linear-gradient(transparent, #000 20% 80%, transparent);
-}
-
-.rubrique {
-  position: relative;
+.stages {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: start;
-  padding: 2.25rem 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.rubrique h2 {
-  position: sticky;
-  top: 34vh;
-  padding-right: 1rem;
-  font-size: clamp(1.9rem, 3vw, 2.7rem);
-  font-weight: 500;
-  line-height: .98;
-  letter-spacing: -.035em;
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-height: 13.5rem;
+  padding: 1.25rem 1.35rem 1.4rem;
+  background: #fff8f9;
 }
 
-.etapes { display: grid; gap: 1.2rem; }
-.etapes li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: baseline; }
+.stage__date { margin-bottom: auto; padding-bottom: 1.5rem; font-style: italic; }
+.stage p:not(.stage__date) { margin-top: .25rem; }
+.stage .stage__detail { font-size: .92em; line-height: 1.4; }
 
-.etapes__date { font-size: 1.1rem; font-style: italic; white-space: nowrap; }
+.stage--large { grid-column: span 2; }
+.stage--large h3 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-weight: 500; letter-spacing: -.02em; }
+.stage--corail { background: var(--corail); }
+.stage--jaune { background: var(--jaune); }
+.stage--bordeaux { background: var(--bordeaux); color: var(--rose); }
 
-.etapes h3,
-.atouts li {
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -.015em;
+.formations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem var(--gouttiere);
 }
 
-.etapes p { margin-top: .1rem; }
-.atouts { display: grid; gap: .55em; }
+.formation__date {
+  margin-bottom: .35rem;
+  font-size: 1.7rem;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.formations p:last-child { margin-top: .2rem; }
+
+.rubrique--double {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 3rem var(--gouttiere);
+}
+
+.etiquettes { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+.etiquettes li {
+  padding: .4rem .95rem .5rem;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--bordeaux);
+  background: rgb(253 237 240 / .7);
+  line-height: 1.3;
+}
+
+.etiquettes--pleines li { background: var(--bordeaux); color: var(--rose); }
+
+.aides {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .75rem 3rem;
+  padding: 1.6rem 1.75rem 1.75rem;
+  background: var(--jaune);
+}
+
+.parcours .aides h2 { margin: 0; font-size: 1.8rem; }
+.aides ul { display: flex; flex-wrap: wrap; gap: .3rem 1.75rem; font-weight: 600; }
 
 
 /* Pied de page */
@@ -766,11 +786,11 @@ button { font: inherit; color: inherit; }
   .mosaique__rang { flex-direction: column; gap: 2rem; }
   .tuile { flex: none; }
   .tuile__cadre { height: auto; aspect-ratio: 1; }
-  .parcours__fond { inset: 0 0 auto; height: 70svh; }
-  .parcours__fond canvas { position: static; height: 100%; opacity: .55; -webkit-mask: linear-gradient(transparent, #000 25%, transparent); mask: linear-gradient(transparent, #000 25%, transparent); }
-  .rubrique { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-  .rubrique h2 { position: static; font-size: 2rem; }
-  .etapes li { grid-template-columns: minmax(0, 1fr); }
+  .parcours { padding-top: 3rem; }
+  .stages, .formations, .rubrique--double { grid-template-columns: minmax(0, 1fr); }
+  .stage { min-height: 0; }
+  .stage--large { grid-column: auto; }
+  .formations { gap: 1.5rem; }
   .projet.actif .projet__cadre { box-shadow: 0 2rem 4rem -1.5rem var(--teinte); }
 
   .projet__texte {
@@ -803,28 +823,28 @@ button { font: inherit; color: inherit; }
   @page { size: A4; margin: 11mm 15mm; }
 
   body { background: #fff; font-size: 10pt; line-height: 1.35; }
-  .barre, .cotes, .pied, .photo, .actions, .parcours__fond { display: none; }
+  .barre, .cotes, .pied, .photo, .actions { display: none; }
 
   .profil { display: block; padding: 0; background: none; color: var(--bordeaux); }
   .metier { margin: 0 0 2mm; font-size: 13pt; }
   .nom { font-size: 38pt; }
   .nom span { display: inline; }
   .nom span:last-child { padding: 0; }
-  .nom span:last-child::after { content: none; }
-  .infos { margin-top: 3mm; }
-  .infos div { grid-template-columns: 25mm 1fr; padding: 0; }
+  .nom span:last-child::after, .miroir::after { content: none; }
+  .infos, .bio { margin-top: 3mm; }
   .infos a { text-decoration: none; }
-  .bio { margin-top: 3mm; max-width: none; }
+  .bio { max-width: none; }
   .bio strong { color: inherit; }
 
-  .parcours { padding: 2mm 0 0; }
-  .rubrique { grid-template-columns: 42mm 1fr; gap: 0; padding: 2mm 0; break-inside: avoid; }
-  .rubrique h2 { position: static; font-size: 15pt; letter-spacing: -.01em; }
-  .etapes { gap: .8mm; }
-  .etapes li { grid-template-columns: 25mm 1fr; }
-  .etapes__date { font-size: 10pt; }
-  .etapes h3, .atouts li { font-size: 10.5pt; letter-spacing: 0; }
-  .etapes p { margin: 0; }
-  .atouts li { font-size: 9.5pt; }
-  .atouts { grid-template-columns: 1fr 1fr 1fr; gap: .5mm 5mm; }
+  .parcours { padding: 5mm 0 0; }
+  .rubrique { margin-bottom: 5mm; }
+  .parcours h2, .parcours .aides h2 { margin-bottom: 2mm; font-size: 15pt; }
+  .parcours h3 { font-size: 10.5pt; }
+  .stages { gap: 3mm 5mm; }
+  .stage { min-height: 0; padding: 0; background: none; color: inherit; }
+  .stage__date { margin: 0; padding: 0; }
+  .formations { gap: 3mm 5mm; }
+  .formation__date { margin: 0; font-size: 11pt; }
+  .etiquettes li { padding: 0 2mm .5mm; background: none; color: inherit; }
+  .aides { padding: 0; background: none; }
 }
