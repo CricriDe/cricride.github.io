@@ -125,6 +125,9 @@ button { font: inherit; color: inherit; }
   font-weight: 550;
 }
 
+.barre__nom { display: flex; align-items: center; gap: .7rem; }
+.barre__nom img { flex: none; width: 2.25rem; height: 2.25rem; }
+
 .menu { display: flex; gap: clamp(1.1rem, 2.2vw, 2.2rem); }
 
 /* Page en cours et survol : le filet de lumière du site */
@@ -780,7 +783,7 @@ button { font: inherit; color: inherit; }
 /* Tablette et mobile */
 
 @media (max-width: 860px) {
-  .barre__nom span, .menu span { display: none; }
+  .menu span { display: none; }
   .barre a { font-size: 1.05rem; }
   .menu { gap: .95rem; }
   .profil, .intro, .projets__grille, .savoir__grille { grid-template-columns: minmax(0, 1fr); }
@@ -833,8 +836,12 @@ button { font: inherit; color: inherit; }
 }
 
 
-/* Impression du CV sur une page A4 */
+/* Petits écrans : le logo seul, le nom reste lu par les lecteurs d'écran */
+@media (max-width: 560px) {
+  .barre__nom span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 
+/* Impression */
 @media print {
   @page { size: A4; margin: 11mm 15mm; }
 
