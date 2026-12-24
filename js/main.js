@@ -61,6 +61,25 @@
 
 
 
+  /* Barre du haut : elle contraste toujours avec la section qui passe dessous */
+
+  const barre = document.querySelector('.barre');
+  const sombres = document.querySelectorAll('.profil, .pied');
+
+  function contraster() {
+    const bas = barre.offsetHeight + 1;
+    const surSombre = [...sombres].some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.top <= bas && r.bottom > bas;
+    });
+    barre.classList.toggle('barre--claire', surSombre);
+  }
+
+  window.addEventListener('scroll', contraster, { passive: true });
+  window.addEventListener('resize', contraster);
+  contraster();
+
+
   /* Projets */
 
   const scene = document.querySelector('.scene');

@@ -111,8 +111,16 @@ button { font: inherit; color: inherit; }
   justify-content: space-between;
   height: var(--barre);
   padding: 0 var(--bord);
-  background: rgb(253 237 240 / .97);
+  background: rgb(80 20 46 / .98);
+  box-shadow: 0 .4rem 1.4rem -.6rem rgb(80 20 46 / .45);
+  color: var(--rose);
+  transition: background-color .35s, color .35s;
 }
+
+/* Au-dessus d'une section bordeaux, la barre s'inverse (voir main.js) */
+.barre--claire { background: rgb(253 237 240 / .98); color: var(--bordeaux); }
+
+.barre :focus-visible { outline-color: currentColor; }
 
 .barre a {
   color: inherit;
