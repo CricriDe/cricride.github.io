@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DEPREZ Christopher, graphiste à Tournai</title>
+  <meta name="author" content="DEPREZ Christopher">
+  <meta name="description" content="Portfolio de DEPREZ Christopher, graphiste en communication visuelle à Tournai.">
+  <meta name="theme-color" content="#FDEDF0">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="haut">
+
+  <header class="barre">
+    <a class="barre__nom" href="index.html" aria-current="page">DEPREZ <span>Christopher</span></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="projets.html">Projets</a>
+      <a href="identite-visuelle.html">Identité <span>visuelle</span></a>
+      <a href="cv.html">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Accueil -->
+    <section class="accueil">
+      <canvas class="accueil__lumiere liquide" aria-hidden="true"></canvas>
+      <p class="accueil__metier">Graphiste / Communication visuelle</p>
+      <h1 class="accueil__nom"><span>DEPREZ</span> <span>Christopher</span></h1>
+    </section>
+
+    <!-- Séparation : bandes qui s'ouvrent au défilement -->
+    <div class="bandes bandes--claires" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Projets -->
+    <section class="projets">
+      <div class="scene">
+        <canvas class="scene__lumiere liquide" aria-hidden="true"></canvas>
+        <div class="scene__accueil">
+          <h2>Aperçu</h2>
+          <p>Deux projets, pour commencer.</p>
+          <p class="souris">Survolez une image pour l’ouvrir.</p>
+          <p class="tactile">Touchez une image pour l’ouvrir.</p>
+        </div>
+        <div class="scene__reflet" aria-hidden="true"></div>
+        <div class="scene__texte miroir" aria-hidden="true"></div>
+      </div>
+
+      <div class="liste">
+        <article class="projet projet--paysage" data-teinte="#FF6978">
+          <button class="projet__ouvrir" type="button" aria-expanded="false" aria-controls="texte-1">
+            <span class="projet__cadre miroir"><img src="images/projet-1.svg" alt="" width="1200" height="1200"></span>
+            <span class="projet__titre">Titre du projet 1</span>
+          </button>
+          <div class="projet__texte" id="texte-1"><div>
+            <h3>Titre du projet 1</h3>
+            <p class="projet__type">Blablabla</p>
+            <p>Blablabla blabla blablablabla bla blabla blablabla blabla. Bla blablabla blabla blablablabla blabla bla blablabla, blabla blablabla bla blablablabla blabla.</p>
+          </div></div>
+        </article>
+
+        <article class="projet projet--portrait" data-teinte="#FFBC42">
+          <button class="projet__ouvrir" type="button" aria-expanded="false" aria-controls="texte-2">
+            <span class="projet__cadre miroir"><img src="images/projet-2.svg" alt="" width="1200" height="1200"></span>
+            <span class="projet__titre">Titre du projet 2</span>
+          </button>
+          <div class="projet__texte" id="texte-2"><div>
+            <h3>Titre du projet 2</h3>
+            <p class="projet__type">Blablabla</p>
+            <p>Blablabla blabla blablablabla bla blabla blablabla blabla. Bla blablabla blabla blablablabla blabla bla blablabla, blabla blablabla bla blablablabla blabla.</p>
+          </div></div>
+        </article>
+
+        <div class="liste__suite">
+          <a class="bouton bouton--clair" href="projets.html">
+            <canvas class="bouton__lumiere" width="240" height="80" aria-hidden="true"></canvas>
+            <span class="bouton__mot" data-mot="Tous les projets">Tous les projets</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- À propos -->
+    <section class="apropos">
+      <p>Basé à Tournai, je suis graphiste en communication visuelle : affiche, impression, identité.</p>
+      <div>
+          <a class="bouton" href="cv.html">
+            <canvas class="bouton__lumiere" width="240" height="80" aria-hidden="true"></canvas>
+            <span class="bouton__mot" data-mot="Voir le CV">Voir le CV</span>
+          </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied" id="contact">
+    <div class="pied__liens">
+      <p>Un projet, une question ?</p>
+      <a href="#haut">Retour en haut</a>
+    </div>
+    <a class="pied__mail" href="mailto:deprez.christopher@hotmail.com">deprez.christopher<wbr>@hotmail.com</a>
+    <p class="pied__nom" data-nom="DEPREZ Christopher">DEPREZ Christopher</p>
+    <p class="pied__mentions">© 2026 DEPREZ Christopher</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

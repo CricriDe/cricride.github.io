@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projets, DEPREZ Christopher</title>
+  <meta name="author" content="DEPREZ Christopher">
+  <meta name="description" content="Les projets de DEPREZ Christopher, graphiste en communication visuelle.">
+  <meta name="theme-color" content="#FDEDF0">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="haut">
+
+  <header class="barre">
+    <a class="barre__nom" href="index.html">DEPREZ <span>Christopher</span></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="projets.html" aria-current="page">Projets</a>
+      <a href="identite-visuelle.html">Identité <span>visuelle</span></a>
+      <a href="cv.html">CV</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Titre -->
+    <section class="accueil accueil--titre">
+      <canvas class="accueil__lumiere liquide" aria-hidden="true"></canvas>
+      <h1 class="accueil__nom">Projets</h1>
+    </section>
+
+    <!-- Mosaïque : le projet survolé s'élargit -->
+    <section class="mosaique" aria-label="Tous les projets">
+      <div class="mosaique__rang">
+        <article class="tuile tuile--large">
+          <div class="tuile__cadre miroir">
+            <img src="images/projet-1.svg" alt="" width="1200" height="1200">
+            <div class="tuile__texte" id="texte-1">
+              <p class="projet__type">Blablabla</p>
+              <p>Blablabla blabla blablablabla bla blabla blablabla blabla. Bla blablabla blabla blablablabla blabla bla blablabla.</p>
+            </div>
+            <button class="tuile__ouvrir" type="button" aria-expanded="false" aria-controls="texte-1" aria-labelledby="titre-1"></button>
+          </div>
+          <h2 id="titre-1">Titre du projet 1</h2>
+        </article>
+        <article class="tuile">
+          <div class="tuile__cadre miroir">
+            <img src="images/projet-2.svg" alt="" width="1200" height="1200">
+            <div class="tuile__texte" id="texte-2">
+              <p class="projet__type">Blablabla</p>
+              <p>Blablabla blabla blablablabla bla blabla blablabla blabla. Bla blablabla blabla blablablabla blabla bla blablabla.</p>
+            </div>
+            <button class="tuile__ouvrir" type="button" aria-expanded="false" aria-controls="texte-2" aria-labelledby="titre-2"></button>
+          </div>
+          <h2 id="titre-2">Titre du projet 2</h2>
+        </article>
+      </div>
+      <div class="mosaique__rang">
+        <article class="tuile">
+          <div class="tuile__cadre miroir">
+            <img src="images/projet-3.svg" alt="" width="1200" height="1200">
+            <div class="tuile__texte" id="texte-3">
+              <p class="projet__type">Blablabla</p>
+              <p>Blablabla blabla blablablabla bla blabla blablabla blabla. Bla blablabla blabla blablablabla blabla bla blablabla.</p>
+            </div>
+            <button class="tuile__ouvrir" type="button" aria-expanded="false" aria-controls="texte-3" aria-labelledby="titre-3"></button>
+          </div>
+          <h2 id="titre-3">Titre du projet 3</h2>
+        </article>
+        <article class="tuile tuile--large">
+          <div class="tuile__cadre miroir">
+            <img src="images/projet-4.svg" alt="" width="1200" height="1200">
+            <div class="tuile__texte" id="texte-4">
+              <p class="projet__type">Blablabla</p>
+              <p>Blablabla blabla blablablabla bla blabla blablabla blabla. Bla blablabla blabla blablablabla blabla bla blablabla.</p>
+            </div>
+            <button class="tuile__ouvrir" type="button" aria-expanded="false" aria-controls="texte-4" aria-labelledby="titre-4"></button>
+          </div>
+          <h2 id="titre-4">Titre du projet 4</h2>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied" id="contact">
+    <div class="pied__liens">
+      <p>Un projet, une question ?</p>
+      <a href="#haut">Retour en haut</a>
+    </div>
+    <a class="pied__mail" href="mailto:deprez.christopher@hotmail.com">deprez.christopher<wbr>@hotmail.com</a>
+    <p class="pied__nom" data-nom="DEPREZ Christopher">DEPREZ Christopher</p>
+    <p class="pied__mentions">© 2026 DEPREZ Christopher</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
